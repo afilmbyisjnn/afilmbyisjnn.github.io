@@ -1,5 +1,6 @@
 (function () {
-  const CATS = ["All", "Music Video", "Live Clip", "Lyric Video", "Short-form", "Contents", "Personal Film"];
+  const CATS = ["All", "MV", "Live Clip", "Short-form", "Contents", "Personal"];
+  const who = (w) => (w.cat === "Personal" ? "" : w.artist);
   const works = (window.WORKS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
   let cat = "All";
   let current = works;
@@ -8,25 +9,26 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (d) => d.slice(0, 7).replace("-", ".");
   const thumb = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  const playIcon = '<svg viewBox="0 0 80 45" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M0 0h80v45H0z M34 13.5v18l15-9z"/></svg>';
   const fb = (id) => `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"`;
 
   function thumbBox(w, lazy) {
-    return `<button type="button" class="thumb" data-id="${w.yt}" aria-label="${esc(w.artist)} - ${esc(w.title)} 영상 보기">
+    return `<button type="button" class="thumb" data-id="${w.yt}" aria-label="${esc(w.title)} 영상 보기">
         <img src="${thumb(w.yt)}" alt="" ${lazy ? 'loading="lazy"' : ""} ${fb(w.yt)}>
         <span class="shade"></span>
-        <span class="play">${playIcon}</span>
         <span class="info"><span class="desc">${esc(w.desc)}</span>${w.role ? `<span class="role">${esc(w.role)}</span>` : ""}</span>
       </button>`;
+  }
+
+  // 표기: 제목 · 아티스트 / 카테고리 (Personal은 아티스트 생략)
+  function caption(w) {
+    const ar = who(w);
+    return `<div class="cap"><span class="t">${esc(w.title)}${ar ? `<span class="ar"> · ${esc(ar)}</span>` : ""}</span><span class="c">${esc(w.cat)}</span></div>`;
   }
 
   function card(w) {
     return `<div class="card" data-id="${w.yt}">
       ${thumbBox(w, true)}
-      <div class="cap">
-        <div class="row"><span class="t">${esc(w.title)}</span><span class="d">${fmt(w.date)}</span></div>
-        <span class="a">${esc(w.artist)} · ${esc(w.cat)}</span>
-      </div>
+      ${caption(w)}
     </div>`;
   }
 
@@ -34,11 +36,7 @@
     if (!w) return "";
     return `<div class="card" data-id="${w.yt}">
       ${thumbBox(w, false)}
-      <div class="cap">
-        <span class="meta">Latest · ${esc(w.cat)} · ${fmt(w.date)}</span>
-        <span class="t">${esc(w.title)}</span>
-        <span class="a">${esc(w.artist)}</span>
-      </div>
+      ${caption(w)}
     </div>`;
   }
 
@@ -79,9 +77,9 @@
     const p = $("m-player");
     p.className = "player" + (w.vertical ? " vertical" : "");
     p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(w.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    $("m-meta").textContent = `${w.cat} · ${w.date.replaceAll("-", ".")}`;
+    $("m-meta").textContent = w.cat;
     $("m-title").textContent = w.title;
-    $("m-artist").textContent = w.artist;
+    $("m-artist").textContent = who(w);
     $("m-desc").textContent = w.desc || "";
     const facts = [["ROLE", w.role], ["CLIENT", w.client], ["RELEASED", w.date.replaceAll("-", ".")]].filter((f) => f[1]);
     $("m-facts").innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
