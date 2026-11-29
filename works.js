@@ -1,7 +1,14 @@
 // 작업물 목록 — 새 작업은 아래 형식으로 한 줄 추가하면 자동으로 날짜순 정렬됨
 // cat: "MV" | "Live Clip" | "Short-form" | "Contents" | "Personal"  (Personal은 아티스트명 표시 안 함)
-// yt: 유튜브 영상 ID (youtu.be/ 뒤 11자리), date: 업로드일 (YYYY-MM-DD)
+// yt: 유튜브 영상 ID (youtu.be/ 뒤 11자리) 또는 ig: 인스타 게시물 ID (+ ig-ID.jpg 썸네일 파일), date: 업로드일 (YYYY-MM-DD)
+// noFeature: true → 최신이어도 맨 위 큰 자리에 올리지 않음
 window.WORKS = [
+  { yt: "bdpSC-Z8Vpo", title: "블루아카이브 5주년 페스티벌 비하인드", artist: "새빛 (SAEBIT)", cat: "Contents", date: "2026-11-27", role: "촬영", client: "colortones / Open Air", noFeature: true, desc: "블루 아카이브 5주년 페스티벌 무대에 오른 새빛의 비하인드." },
+  { yt: "f_Ql47YjdH8", title: "잔혹한 천사의 테제 (Cover)", artist: "새빛 (SAEBIT)", cat: "MV", date: "2026-10-08", client: "colortones / Open Air", desc: "'아야나미 레이'의 시선으로 재해석한 새빛의 「잔혹한 천사의 테제」 커버 영상." },
+  { yt: "kL-ooLfSFRE", title: "우리집에 놀러와요", artist: "이제", cat: "Live Clip", date: "2026-09-17", role: "연출, 촬영", client: "colortones / Tawny Birch", desc: "'초대' 어쿠스틱 버전 라이브. 이제가 직접 기타를 연주." },
+  { yt: "blvwIZ3xe3s", title: "일대기 (Full Album Visualizer)", artist: "이제", cat: "MV", date: "2026-09-09", client: "colortones / Tawny Birch", desc: "이제 EP [일대기] 전곡을 순서대로 담은 풀 앨범 비주얼라이저." },
+  { yt: "t2rVByu8OCE", title: "생일날 브이로그 with 순딩이", artist: "이제", cat: "Contents", date: "2026-07-21", client: "colortones / Tawny Birch", desc: "이제의 첫 팬미팅 'B-side 감상회'에서 상영한 VCR. 이제와 순딩이가 함께 보낸 하루." },
+  { ig: "DZ965kWxUrz", title: "첫 번째 팬미팅 현장", artist: "이제", cat: "Short-form", date: "2026-06-24", client: "colortones / Tawny Birch", vertical: true, desc: "이제의 첫 팬미팅 'B-side 감상회' 현장을 담은 릴스." },
   { yt: "5eo0xkLVF98", title: "Unending Moderato", artist: "새빛 (SAEBIT)", cat: "Live Clip", date: "2026-11-20", role: "촬영, 편집", client: "colortones / Open Air", desc: "블루 아카이브 5주년 특별 OST 'Unending Moderato'의 라이브 클립." },
   { yt: "GOfQ7pqNFTo", title: "오두막", artist: "이제", cat: "MV", date: "2026-09-09", role: "연출", client: "colortones / Tawny Birch", desc: "레이블 아티스트 이제의 싱글 '오두막' 공식 뮤직비디오." },
   { yt: "sS19ZVi_J6s", title: "Reverse (狂)", artist: "감다이 (KAMDAI), Colortones", cat: "MV", date: "2026-08-07", role: "연출", client: "colortones · Colorise", desc: "colortones 'Colorise' 프로젝트의 공식 뮤직비디오." },

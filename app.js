@@ -1,32 +1,33 @@
 (function () {
   const CATS = ["All", "MV", "Live Clip", "Short-form", "Contents", "Personal"];
   const who = (w) => (w.cat === "Personal" ? "" : w.artist);
-  const works = (window.WORKS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const works = (window.WORKS || []).map((w) => ({ ...w, id: w.yt || w.ig })).sort((a, b) => b.date.localeCompare(a.date));
   let cat = "All";
   let current = works;
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (d) => d.slice(0, 7).replace("-", ".");
-  const thumb = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  const fb = (id) => `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"`;
+  const thumb = (w) => (w.ig ? `ig-${w.ig}.jpg` : `https://i.ytimg.com/vi/${w.yt}/maxresdefault.jpg`);
+  const fdate = (d) => d.replaceAll("-", ".");
+  const fb = (w) => (w.yt ? `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'"` : "");
 
   function thumbBox(w, lazy) {
-    return `<button type="button" class="thumb" data-id="${w.yt}" aria-label="${esc(w.title)} 영상 보기">
-        <img src="${thumb(w.yt)}" alt="" ${lazy ? 'loading="lazy"' : ""} ${fb(w.yt)}>
+    return `<button type="button" class="thumb" data-id="${w.id}" aria-label="${esc(w.title)} 영상 보기">
+        <img src="${thumb(w)}" alt="" ${lazy ? 'loading="lazy"' : ""} ${fb(w)}>
         <span class="shade"></span>
         <span class="info"><span class="desc">${esc(w.desc)}</span>${w.role ? `<span class="role">${esc(w.role)}</span>` : ""}</span>
       </button>`;
   }
 
-  // 표기: 제목 · 아티스트 / 카테고리 (Personal은 아티스트 생략)
+  // 표기: 좌측 제목 / 아티스트, 우측 카테고리 / 날짜 (Personal은 아티스트 생략)
   function caption(w) {
     const ar = who(w);
-    return `<div class="cap"><span class="t">${esc(w.title)}${ar ? `<span class="ar"> · ${esc(ar)}</span>` : ""}</span><span class="c">${esc(w.cat)}</span></div>`;
+    return `<div class="cap"><div class="l"><span class="t">${esc(w.title)}</span>${ar ? `<span class="ar">${esc(ar)}</span>` : ""}</div><div class="r"><span class="c">${esc(w.cat)}</span><span class="d">${fdate(w.date)}</span></div></div>`;
   }
 
   function card(w) {
-    return `<div class="card" data-id="${w.yt}">
+    return `<div class="card" data-id="${w.id}">
       ${thumbBox(w, true)}
       ${caption(w)}
     </div>`;
@@ -34,7 +35,7 @@
 
   function featured(w) {
     if (!w) return "";
-    return `<div class="card" data-id="${w.yt}">
+    return `<div class="card" data-id="${w.id}">
       ${thumbBox(w, false)}
       ${caption(w)}
     </div>`;
@@ -56,8 +57,9 @@
 
   function render() {
     current = cat === "All" ? works : works.filter((w) => w.cat === cat);
-    $("featured").innerHTML = featured(current[0]);
-    $("grid").innerHTML = current.slice(1).map(card).join("");
+    const top = current.find((w) => !w.noFeature) || current[0];
+    $("featured").innerHTML = featured(top);
+    $("grid").innerHTML = current.filter((w) => w !== top).map(card).join("");
     renderFilters();
   }
 
@@ -71,23 +73,26 @@
   // detail modal (hash: #w=VIDEO_ID)
   const modal = $("modal");
   function open(id) {
-    const i = current.findIndex((w) => w.yt === id);
-    const w = i >= 0 ? current[i] : works.find((x) => x.yt === id);
+    const i = current.findIndex((w) => w.id === id);
+    const w = i >= 0 ? current[i] : works.find((x) => x.id === id);
     if (!w) return close();
     const p = $("m-player");
-    p.className = "player" + (w.vertical ? " vertical" : "");
-    p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(w.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    $("m-meta").textContent = w.cat;
+    p.className = "player" + (w.ig ? " ig" : w.vertical ? " vertical" : "");
+    p.innerHTML = w.ig
+      ? `<iframe src="https://www.instagram.com/p/${w.ig}/embed" title="${esc(w.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`
+      : `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(w.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $("m-meta").textContent = `${w.cat} · ${fdate(w.date)}`;
     $("m-title").textContent = w.title;
     $("m-artist").textContent = who(w);
     $("m-desc").textContent = w.desc || "";
     const facts = [["ROLE", w.role], ["CLIENT", w.client], ["RELEASED", w.date.replaceAll("-", ".")]].filter((f) => f[1]);
     $("m-facts").innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-    $("m-yt").href = `https://youtu.be/${w.yt}`;
+    $("m-yt").href = w.ig ? `https://www.instagram.com/p/${w.ig}/` : `https://youtu.be/${w.yt}`;
+    $("m-yt").textContent = w.ig ? "Instagram에서 보기 ↗" : "YouTube에서 보기 ↗";
     const list = i >= 0 ? current : works;
     const j = list.indexOf(w);
-    $("m-prev").dataset.id = list[(j - 1 + list.length) % list.length].yt;
-    $("m-next").dataset.id = list[(j + 1) % list.length].yt;
+    $("m-prev").dataset.id = list[(j - 1 + list.length) % list.length].id;
+    $("m-next").dataset.id = list[(j + 1) % list.length].id;
     modal.hidden = false;
     modal.scrollTop = 0;
     document.body.classList.add("lock");
@@ -100,7 +105,7 @@
     if (location.hash.startsWith("#w=")) history.replaceState(null, "", location.pathname + location.search);
   }
   function route() {
-    const m = location.hash.match(/^#w=([\w-]{11})$/);
+    const m = location.hash.match(/^#w=([\w-]+)$/);
     if (m) open(m[1]); else if (!modal.hidden) close();
   }
   $("m-close").addEventListener("click", close);
