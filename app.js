@@ -44,10 +44,19 @@
     </div>`;
   }
 
-  // click anywhere on the thumbnail -> detail popup
+  // PC: 마우스 올림 → 클릭하면 팝업 / 모바일(터치): 첫 탭 = 어둡게+설명, 두 번째 탭 = 팝업
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
   document.addEventListener("click", (e) => {
     const t = e.target.closest(".thumb");
-    if (t) location.hash = "w=" + t.dataset.id;
+    const c = t && t.closest(".card");
+    document.querySelectorAll(".card.active").forEach((x) => { if (x !== c) x.classList.remove("active"); });
+    if (!t) return;
+    if (canHover.matches || c.classList.contains("active")) {
+      c.classList.remove("active");
+      location.hash = "w=" + t.dataset.id;
+    } else {
+      c.classList.add("active");
+    }
   });
 
   function renderFilters() {
