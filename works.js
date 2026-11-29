@@ -1,14 +1,15 @@
 // 작업물 목록 — 새 작업은 아래 형식으로 한 줄 추가하면 자동으로 날짜순 정렬됨
-// cat: "MV" | "Live Clip" | "Short-form" | "Contents" | "Personal"  (Personal은 아티스트명 표시 안 함)
+// cat: "MV" | "Live Clip" | "Shorts" | "Contents" | "Personal"  (Personal은 아티스트명 표시 안 함)
 // yt: 유튜브 영상 ID (youtu.be/ 뒤 11자리) 또는 ig: 인스타 게시물 ID (+ ig-ID.jpg 썸네일 파일), date: 업로드일 (YYYY-MM-DD)
+// thumb: "파일명.jpg" → 유튜브 썸네일 대신 직접 올린 이미지 사용
 // noFeature: true → 최신이어도 맨 위 큰 자리에 올리지 않음
 window.WORKS = [
   { yt: "bdpSC-Z8Vpo", title: "블루아카이브 5주년 페스티벌 비하인드", artist: "새빛 (SAEBIT)", cat: "Contents", date: "2026-11-27", role: "촬영", client: "colortones / Open Air", noFeature: true, desc: "블루 아카이브 5주년 페스티벌 무대에 오른 새빛의 비하인드." },
-  { yt: "f_Ql47YjdH8", title: "잔혹한 천사의 테제 (Cover)", artist: "새빛 (SAEBIT)", cat: "MV", date: "2026-10-08", client: "colortones / Open Air", desc: "'아야나미 레이'의 시선으로 재해석한 새빛의 「잔혹한 천사의 테제」 커버 영상." },
+  { yt: "f_Ql47YjdH8", title: "잔혹한 천사의 테제 (Cover)", artist: "새빛 (SAEBIT)", cat: "Live Clip", date: "2026-10-08", client: "colortones / Open Air", desc: "'아야나미 레이'의 시선으로 재해석한 새빛의 「잔혹한 천사의 테제」 커버 영상." },
   { yt: "kL-ooLfSFRE", title: "우리집에 놀러와요", artist: "이제", cat: "Live Clip", date: "2026-09-17", role: "연출, 촬영", client: "colortones / Tawny Birch", desc: "'초대' 어쿠스틱 버전 라이브. 이제가 직접 기타를 연주." },
   { yt: "blvwIZ3xe3s", title: "일대기 (Full Album Visualizer)", artist: "이제", cat: "MV", date: "2026-09-09", client: "colortones / Tawny Birch", desc: "이제 EP [일대기] 전곡을 순서대로 담은 풀 앨범 비주얼라이저." },
   { yt: "t2rVByu8OCE", title: "생일날 브이로그 with 순딩이", artist: "이제", cat: "Contents", date: "2026-07-21", client: "colortones / Tawny Birch", desc: "이제의 첫 팬미팅 'B-side 감상회'에서 상영한 VCR. 이제와 순딩이가 함께 보낸 하루." },
-  { ig: "DZ965kWxUrz", title: "첫 번째 팬미팅 현장", artist: "이제", cat: "Short-form", date: "2026-06-24", client: "colortones / Tawny Birch", vertical: true, desc: "이제의 첫 팬미팅 'B-side 감상회' 현장을 담은 릴스." },
+  { ig: "DZ965kWxUrz", title: "첫 번째 팬미팅 현장", artist: "이제", cat: "Shorts", date: "2026-06-24", client: "colortones / Tawny Birch", vertical: true, desc: "이제의 첫 팬미팅 'B-side 감상회' 현장을 담은 릴스." },
   { yt: "5eo0xkLVF98", title: "Unending Moderato", artist: "새빛 (SAEBIT)", cat: "Live Clip", date: "2026-11-20", role: "촬영, 편집", client: "colortones / Open Air", desc: "블루 아카이브 5주년 특별 OST 'Unending Moderato'의 라이브 클립." },
   { yt: "GOfQ7pqNFTo", title: "오두막", artist: "이제", cat: "MV", date: "2026-09-09", role: "연출", client: "colortones / Tawny Birch", desc: "레이블 아티스트 이제의 싱글 '오두막' 공식 뮤직비디오." },
   { yt: "sS19ZVi_J6s", title: "Reverse (狂)", artist: "감다이 (KAMDAI), Colortones", cat: "MV", date: "2026-08-07", role: "연출", client: "colortones · Colorise", desc: "colortones 'Colorise' 프로젝트의 공식 뮤직비디오." },
@@ -21,7 +22,7 @@ window.WORKS = [
   { yt: "1ybk9x90-Os", title: "HOMEBODY (Live Clip)", artist: "Monday Off With Bluesy", cat: "Live Clip", date: "2025-04-18", role: "1인 작업 (기획, 촬영, 편집)", desc: "EP 앨범 프로젝트 3/3. 한 가정집 스튜디오에서 곡마다 다른 촬영 방식으로 담은 라이브 클립." },
   { yt: "Bp8uDblRU-s", title: "HOMEBODY (Full Album)", artist: "Monday Off With Bluesy", cat: "MV", date: "2025-02-28", role: "1인 작업 (기획, 촬영, 편집)", desc: "EP 앨범 프로젝트 2/3. 전곡을 순서대로 들을 수 있게 흘러가듯 담백한 톤으로 담은 풀 앨범 비디오." },
   { yt: "rqsIb2NnXZs", title: "Milky Way", artist: "Monday Off With Bluesy", cat: "MV", date: "2025-02-21", role: "1인 작업 (기획, 촬영, 편집)", desc: "EP 앨범 프로젝트 1/3. 1인 가구의 일상을 자전적인 이야기로 연출한 타이틀곡 뮤직비디오." },
-  { yt: "2vcyFLMy1jY", title: "SOMETHING (prod. Moodify)", artist: "Jean Vice", cat: "MV", date: "2024-12-25", role: "1인 작업 (기획, 촬영, 편집)", desc: "LP바와 야간 드라이브, 홍콩 누아르를 레퍼런스로 한 뮤직비디오. 드라이브 장면은 차량 외부에 카메라를 부착해 촬영." },
+  { yt: "2vcyFLMy1jY", thumb: "kn-2vcyFLMy1jY.jpg", title: "SOMETHING (prod. Moodify)", artist: "Jean Vice", cat: "MV", date: "2024-12-25", role: "1인 작업 (기획, 촬영, 편집)", desc: "LP바와 야간 드라이브, 홍콩 누아르를 레퍼런스로 한 뮤직비디오. 드라이브 장면은 차량 외부에 카메라를 부착해 촬영." },
   { yt: "P5qmhQotrT4", title: "Sunny Day", artist: "SEVENHOURS", cat: "MV", date: "2024-12-09", role: "1인 작업 (기획, 촬영, 편집)", desc: "작업기를 담은 풀 밴드 라이브 형식의 뮤직비디오." },
   { yt: "quTxctFvWhk", title: "pitapat", artist: "gmne (김니)", cat: "MV", date: "2024-11-16", role: "1인 작업 (기획, 촬영, 편집)", desc: "한강을 배경으로 몽글몽글한 설렘의 감정을 표현." },
   { yt: "SNlzggy8P9g", title: "Love Immunity", artist: "Moonlit", cat: "MV", date: "2024-11-14", role: "1인 작업 (기획, 촬영, 편집)", desc: "사무실과 침실을 고정 카메라로 관찰하는 형식의 뮤직비디오." },
@@ -31,8 +32,8 @@ window.WORKS = [
   { yt: "UGu_51CK8Mc", title: "Tiny Room", artist: "Splen", cat: "MV", date: "2024-02-20", role: "1인 작업 (기획, 촬영, 편집)", desc: "홍콩 영화 느낌의 인테리어 속 색소폰 연주. 가변 화면비 편집으로 구간마다 다른 느낌을 줌." },
   { yt: "9QfmFY-9Mc4", title: "야수", artist: "김필선", cat: "MV", date: "2024-01-05", role: "기획, 촬영 (보조 별도), 편집", client: "Studio Billybean", desc: "드로잉과 프로젝터로 한없이 작아지는 화자를 표현." },
   { yt: "DyjBbn4u3MY", title: "2023 US EARTH FESTIVAL After Movie", artist: "Studio Billybean", cat: "Contents", date: "2023-12-22", role: "기획, 촬영 (B-Cam), 행사 통제", desc: "스튜디오빌리빈 재직 당시 진행한 프로젝트. 부산 다대포에서 열린 음악 페스티벌의 애프터 무비." },
-  { yt: "iNjS1Dmxf4s", title: "나를 보면 잡아", artist: "반디 (bandi)", cat: "Short-form", date: "2023-12-07", role: "1인 작업 (기획, 촬영, 편집)", client: "AppealCompany", vertical: true, desc: "이미 발매한 앨범의 홍보용 숏폼 콘텐츠 7편을 하루에 촬영하는 방식으로 진행." },
-  { yt: "G8QhFbdkD_U", title: "ERROR (Feat. Ellui, Splen)", artist: "khild", cat: "MV", date: "2023-09-02", role: "1인 작업 (기획, 촬영, 편집)", client: "유통: 소니뮤직코리아", desc: "처음 만난 두 배우를 사랑하는 연인에서 다투고 헤어지는 사이로 연출." },
+  { yt: "iNjS1Dmxf4s", title: "나를 보면 잡아", artist: "반디 (bandi)", cat: "Shorts", date: "2023-12-07", role: "1인 작업 (기획, 촬영, 편집)", client: "AppealCompany", vertical: true, desc: "이미 발매한 앨범의 홍보용 숏폼 콘텐츠 7편을 하루에 촬영하는 방식으로 진행." },
+  { yt: "G8QhFbdkD_U", thumb: "kn-G8QhFbdkD_U.jpg", title: "ERROR (Feat. Ellui, Splen)", artist: "khild", cat: "MV", date: "2023-09-02", role: "1인 작업 (기획, 촬영, 편집)", client: "유통: 소니뮤직코리아", desc: "처음 만난 두 배우를 사랑하는 연인에서 다투고 헤어지는 사이로 연출." },
   { yt: "wIqBuMFoq0U", title: "Haribo", artist: "Monday Off With Bluesy", cat: "MV", date: "2023-05-07", role: "1인 작업 (기획, 촬영, 편집)", desc: "한강공원 농구장에서 애슬레틱한 원테이크로 연출." },
   { yt: "5rcCnr2PUjc", title: "그대 나를", artist: "연후", cat: "Live Clip", date: "2023-02-17", role: "1인 작업 (기획, 촬영, 편집)", desc: "한강뷰 스튜디오에서 담백한 피아노의 결에 맞춘 라이브 클립." },
   { yt: "C-ZHMToNlBs", title: "Brownie", artist: "Monday Off With Bluesy", cat: "MV", date: "2023-02-13", role: "1인 작업 (기획, 촬영, 편집)", desc: "밸런타인데이에 맞춰 발매한 곡. 브라우니를 직접 만드는 장면을 담기 위해 카페와 제빵사를 섭외." },
@@ -46,7 +47,7 @@ window.WORKS = [
   { yt: "9ZnP1KUnTs8", title: "Moscato", artist: "Monday Off With Bluesy", cat: "MV", date: "2021-05-20", role: "1인 작업 (기획, 촬영, 편집)", desc: "코로나 시기 인적 드문 섬 해변을 담은 라이브 형식의 뮤직비디오." },
   { yt: "bSBGdWlxSFI", title: "Travel to Seoul", artist: "정호여행사", cat: "Contents", date: "2021-02-01", role: "촬영 (B-Cam, 드론)", desc: "방한 외국인을 대상으로 한 한국 여행 홍보 영상." },
   { yt: "ZvSQD8007Nw", title: "Travel to Gangwon", artist: "정호여행사", cat: "Contents", date: "2021-02-01", role: "촬영 (B-Cam, 드론)", desc: "방한 외국인을 대상으로 한 한국 여행 홍보 영상." },
-  { yt: "wzH0dLQUbQg", title: "늦여름 그 찰나에", artist: "경기도청 UCC 공모전", cat: "Personal", date: "2020-12-08", role: "1인 작업 (기획, 촬영·드론, 편집)", desc: "경기사랑 대학생 UCC 공모전 출품작. 배우를 섭외해 진행했고 단편부문 인기상을 수상." },
+  { yt: "wzH0dLQUbQg", thumb: "kn-wzH0dLQUbQg.jpg", title: "늦여름 그 찰나에", artist: "경기도청 UCC 공모전", cat: "Personal", date: "2020-12-08", role: "1인 작업 (기획, 촬영·드론, 편집)", desc: "경기사랑 대학생 UCC 공모전 출품작. 배우를 섭외해 진행했고 단편부문 인기상을 수상." },
   { yt: "Wgvf1tY45eo", title: "Mojito", artist: "Monday Off With Bluesy", cat: "MV", date: "2020-10-26", role: "1인 작업 (기획, 촬영, 편집)", desc: "강원도에서 2박 3일 머물며 있었던 일을 담은 상업 활동 데뷔작." },
   { yt: "V5PmnX6uuPs", title: "소등 2020 (Renewal)", artist: "isjnn", cat: "Personal", date: "2020-09-21", role: "개인 작업 (기획, 촬영·드론, 편집)", desc: "기존 개인 작업을 새롭게 리메이크. 레터박스 밖으로 물체가 튀어나오는 효과를 사용." },
   { yt: "yzAvXrUhlvQ", title: "Fly Incheon", artist: "isjnn", cat: "Personal", date: "2020-07-30", role: "개인 작업 (기획, 촬영·드론, 편집)", desc: "드론 촬영만으로 10분을 채운 인천 여행 영상." },
@@ -55,5 +56,6 @@ window.WORKS = [
   { yt: "-E7ziAk9ESM", title: "어느새 벚꽃 따라", artist: "isjnn", cat: "Personal", date: "2020-04-10", role: "개인 작업 (기획, 촬영, 편집)", desc: "벚꽃 시즌을 담은 개인 필름." },
   { yt: "edUBsRaAOtk", title: "My IRELAND.", artist: "isjnn", cat: "Personal", date: "2020-03-11", role: "개인 작업 (기획, 촬영, 편집)", desc: "아일랜드 여행 영상을 뮤직비디오 형식으로 편집." },
   { yt: "xRjFOW5pkls", title: "take it slow (london travel)", artist: "isjnn", cat: "Personal", date: "2020-02-13", role: "개인 작업 (기획, 촬영, 편집)", desc: "영국 여행 영상을 뮤직비디오 형식으로 편집." },
+  { yt: "8_iqmwtHpXM", title: "소등", artist: "isjnn", cat: "Personal", date: "2019-09-03", role: "개인 작업 (기획, 촬영, 편집)", desc: "'소등 2020 (Renewal)'의 원작이 된 개인 필름. 편안한 밤 되십시오." },
   { yt: "AmMhdfHpHs4", title: "다녀왔습니다~ 경주!", artist: "isjnn", cat: "Personal", date: "2019-11-04", role: "개인 작업 (기획, 촬영, 편집)", desc: "내레이션을 더해 만든 경주 여행 브이로그." }
 ];

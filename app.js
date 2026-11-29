@@ -1,5 +1,5 @@
 (function () {
-  const CATS = ["All", "MV", "Live Clip", "Short-form", "Contents", "Personal"];
+  const CATS = ["All", "MV", "Live Clip", "Shorts", "Contents", "Personal"];
   const who = (w) => (w.cat === "Personal" ? "" : w.artist);
   const works = (window.WORKS || []).map((w) => ({ ...w, id: w.yt || w.ig })).sort((a, b) => b.date.localeCompare(a.date));
   let cat = "All";
@@ -8,10 +8,10 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (d) => d.slice(0, 7).replace("-", ".");
-  const thumb = (w) => (w.ig ? `ig-${w.ig}.jpg` : `https://i.ytimg.com/vi/${w.yt}/maxresdefault.jpg`);
-  const fdate = (d) => d.replaceAll("-", ".");
+  const thumb = (w) => w.thumb || (w.ig ? `ig-${w.ig}.jpg` : `https://i.ytimg.com/vi/${w.yt}/maxresdefault.jpg`);
+  const fdate = (d) => d.slice(2).replaceAll("-", ".");  // yy.mm.dd
   // maxres가 없으면 유튜브가 120x90 회색 이미지를 주므로 hqdefault로 교체
-  const fb = (w) => (w.yt ? `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'" onload="if(this.naturalWidth<=120){this.onload=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'}"` : "");
+  const fb = (w) => (w.yt && !w.thumb ? `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'" onload="if(this.naturalWidth<=120){this.onload=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'}"` : "");
 
   function thumbBox(w, lazy) {
     return `<button type="button" class="thumb" data-id="${w.id}" aria-label="${esc(w.title)} 영상 보기">
@@ -86,7 +86,7 @@
     $("m-title").textContent = w.title;
     $("m-artist").textContent = who(w);
     $("m-desc").textContent = w.desc || "";
-    const facts = [["ROLE", w.role], ["CLIENT", w.client], ["RELEASED", w.date.replaceAll("-", ".")]].filter((f) => f[1]);
+    const facts = [["ROLE", w.role], ["CLIENT", w.client], ["RELEASED", fdate(w.date)]].filter((f) => f[1]);
     $("m-facts").innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     $("m-yt").href = w.ig ? `https://www.instagram.com/p/${w.ig}/` : `https://youtu.be/${w.yt}`;
     $("m-yt").textContent = w.ig ? "Instagram에서 보기 ↗" : "YouTube에서 보기 ↗";

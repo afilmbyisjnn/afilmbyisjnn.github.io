@@ -9,5 +9,5 @@
 { yt: "유튜브ID", title: "곡명", artist: "아티스트", cat: "MV", date: "2026-12-01", role: "연출", client: "colortones", desc: "설명" },
 ```
 
-- `cat`: `MV` · `Live Clip` · `Short-form` · `Contents` · `Personal`
+- `cat`: `MV` · `Live Clip` · `Shorts` · `Contents` · `Personal`
 - 세로 영상(숏폼)은 `vertical: true` 추가

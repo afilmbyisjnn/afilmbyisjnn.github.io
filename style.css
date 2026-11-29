@@ -52,6 +52,7 @@ button{font:inherit;color:inherit}
 
 /* featured (latest, boosted) */
 #featured{margin-bottom:clamp(40px,5vw,72px)}
+#works{padding-bottom:clamp(80px,10vw,144px)}
 #featured .card{gap:18px}
 #featured .cap{gap:24px}
 #featured .cap .l{gap:6px}
