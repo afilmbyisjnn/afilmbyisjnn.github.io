@@ -56,6 +56,11 @@ window.WORKS = [
   { yt: "-E7ziAk9ESM", title: "어느새 벚꽃 따라", artist: "isjnn", cat: "Personal", date: "2020-04-10", role: "개인 작업 (기획, 촬영, 편집)", desc: "벚꽃 시즌을 담은 개인 필름." },
   { yt: "edUBsRaAOtk", title: "My IRELAND.", artist: "isjnn", cat: "Personal", date: "2020-03-11", role: "개인 작업 (기획, 촬영, 편집)", desc: "아일랜드 여행 영상을 뮤직비디오 형식으로 편집." },
   { yt: "xRjFOW5pkls", title: "take it slow (london travel)", artist: "isjnn", cat: "Personal", date: "2020-02-13", role: "개인 작업 (기획, 촬영, 편집)", desc: "영국 여행 영상을 뮤직비디오 형식으로 편집." },
+  { yt: "a8qGB04_lBU", title: "어떻게 고양이 이름이 연어", artist: "isjnn", cat: "Personal", date: "2026-04-21", role: "개인 작업 (기획, 촬영, 편집)", desc: "개인 필름." },
+  { yt: "1EtYrB3TLuE", title: "월정교의 야경", artist: "isjnn", cat: "Personal", date: "2026-04-09", role: "개인 작업 (기획, 촬영, 편집)", desc: "경주 월정교의 밤 풍경을 담은 필름." },
+  { yt: "h16r-KOY3NM", title: "Night Train (夜間列車)", artist: "isjnn", cat: "Personal", date: "2025-01-08", role: "개인 작업 (기획, 촬영, 편집)", desc: "개인 필름." },
+  { yt: "X6gub7GLp0U", title: "Inis Mór (Inishmore)", artist: "isjnn", cat: "Personal", date: "2020-03-05", role: "개인 작업 (기획, 촬영, 편집)", desc: "아일랜드 골웨이 만, 아란 제도의 섬 이니시모어를 담은 여행 필름." },
+  { yt: "muGNgPTooBc", title: "The Dream : Seven Sisters", artist: "isjnn", cat: "Personal", date: "2020-02-16", role: "개인 작업 (기획, 촬영, 편집)", desc: "2020년 1월 영국 세븐 시스터즈 절벽에서 촬영한 여행 필름." },
   { yt: "8_iqmwtHpXM", title: "소등", artist: "isjnn", cat: "Personal", date: "2019-09-03", role: "개인 작업 (기획, 촬영, 편집)", desc: "'소등 2020 (Renewal)'의 원작이 된 개인 필름. 편안한 밤 되십시오." },
   { yt: "AmMhdfHpHs4", title: "다녀왔습니다~ 경주!", artist: "isjnn", cat: "Personal", date: "2019-11-04", role: "개인 작업 (기획, 촬영, 편집)", desc: "내레이션을 더해 만든 경주 여행 브이로그." }
 ];

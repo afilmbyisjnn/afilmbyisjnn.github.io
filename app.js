@@ -9,6 +9,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (d) => d.slice(0, 7).replace("-", ".");
   const thumb = (w) => w.thumb || (w.ig ? `ig-${w.ig}.jpg` : `https://i.ytimg.com/vi/${w.yt}/maxresdefault.jpg`);
+  // 제목 속 (괄호) 부분은 작게
+  const tt = (s) => esc(s).replace(/(\([^)]*\))/g, '<span class="pa">$1</span>');
   const fdate = (d) => d.slice(2).replaceAll("-", ".");  // yy.mm.dd
   // maxres가 없으면 유튜브가 120x90 회색 이미지를 주므로 hqdefault로 교체
   const fb = (w) => (w.yt && !w.thumb ? `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'" onload="if(this.naturalWidth<=120){this.onload=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'}"` : "");
@@ -24,7 +26,7 @@
   // 표기: 좌측 제목 / 아티스트, 우측 카테고리 / 날짜 (Personal은 아티스트 생략)
   function caption(w) {
     const ar = who(w);
-    return `<div class="cap"><div class="l"><span class="t">${esc(w.title)}</span>${ar ? `<span class="ar">${esc(ar)}</span>` : ""}</div><div class="r"><span class="c">${esc(w.cat)}</span><span class="d">${fdate(w.date)}</span></div></div>`;
+    return `<div class="cap"><div class="l"><span class="t">${tt(w.title)}</span>${ar ? `<span class="ar">${esc(ar)}</span>` : ""}</div><div class="r"><span class="c">${esc(w.cat)}</span><span class="d">${fdate(w.date)}</span></div></div>`;
   }
 
   function card(w) {
@@ -83,7 +85,7 @@
       ? `<iframe src="https://www.instagram.com/p/${w.ig}/embed" title="${esc(w.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`
       : `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(w.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     $("m-meta").textContent = `${w.cat} · ${fdate(w.date)}`;
-    $("m-title").textContent = w.title;
+    $("m-title").innerHTML = tt(w.title);
     $("m-artist").textContent = who(w);
     $("m-desc").textContent = w.desc || "";
     const facts = [["ROLE", w.role], ["CLIENT", w.client], ["RELEASED", fdate(w.date)]].filter((f) => f[1]);

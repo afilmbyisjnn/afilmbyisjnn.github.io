@@ -41,13 +41,14 @@ button{font:inherit;color:inherit}
 .thumb:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .thumb:focus-visible .shade{opacity:.5}.thumb:focus-visible .info{opacity:1}
 
-.cap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-width:0}
+.cap{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+.pa{font-size:.78em;font-weight:500;letter-spacing:0}
 .cap .l{display:flex;flex-direction:column;gap:3px;min-width:0}
 .cap .r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto;text-align:right}
-.cap .t{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.cap .ar{font-size:14px;font-weight:400;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cap .c{font-size:13px;font-weight:600;color:var(--fg2)}
-.cap .d{font-size:12px;font-weight:400;color:var(--fg3);font-variant-numeric:tabular-nums}
+.cap .t{font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cap .ar{font-size:12.5px;font-weight:400;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap .c{font-size:11px;font-weight:600;color:var(--fg2)}
+.cap .d{font-size:10.5px;font-weight:400;color:var(--fg3);font-variant-numeric:tabular-nums}
 .meta{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--fg3);text-transform:uppercase}
 
 /* featured (latest, boosted) */
@@ -68,11 +69,11 @@ button{font:inherit;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
 @media (max-width:720px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
-  .cap .t{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .cap .t{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .cap{gap:6px}
-  .cap .ar{font-size:12px}
-  .cap .c{font-size:11px}
-  .cap .d{font-size:10px}
+  .cap .ar{font-size:11px}
+  .cap .c{font-size:10px}
+  .cap .d{font-size:9.5px}
   .top nav{gap:14px;font-size:13px}
 }
 
