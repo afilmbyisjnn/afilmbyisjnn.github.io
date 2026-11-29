@@ -1,6 +1,6 @@
 # afilmbyisjnn
 
-뮤직비디오 연출자 isjnn(이승준) 포트폴리오 — GitHub Pages로 무료 호스팅 → https://afilmbyisjnn.github.io
+뮤직비디오 연출자 isjnn(이승준) 포트폴리오 — GitHub Pages로 무료 호스팅 → https://isjnn.github.io
 
 ## 작업물 추가하는 법
 `works.js`에 한 줄 추가 → 커밋하면 1~2분 뒤 사이트에 반영됨. 업로드일(`date`) 기준으로 자동 최신순 정렬, 가장 최근 작업이 맨 위에 크게 표시됨.
