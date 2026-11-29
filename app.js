@@ -10,7 +10,8 @@
   const fmt = (d) => d.slice(0, 7).replace("-", ".");
   const thumb = (w) => (w.ig ? `ig-${w.ig}.jpg` : `https://i.ytimg.com/vi/${w.yt}/maxresdefault.jpg`);
   const fdate = (d) => d.replaceAll("-", ".");
-  const fb = (w) => (w.yt ? `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'"` : "");
+  // maxres가 없으면 유튜브가 120x90 회색 이미지를 주므로 hqdefault로 교체
+  const fb = (w) => (w.yt ? `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'" onload="if(this.naturalWidth<=120){this.onload=null;this.src='https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg'}"` : "");
 
   function thumbBox(w, lazy) {
     return `<button type="button" class="thumb" data-id="${w.id}" aria-label="${esc(w.title)} 영상 보기">
