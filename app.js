@@ -8,15 +8,15 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (d) => d.slice(0, 7).replace("-", ".");
   const thumb = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  const playIcon = '<svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M0 0h56v56H0z M22 17v22l18-11z"/></svg>';
+  const playIcon = '<svg viewBox="0 0 80 45" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M0 0h80v45H0z M34 13.5v18l15-9z"/></svg>';
   const fb = (id) => `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"`;
 
   function thumbBox(w, lazy) {
-    return `<button type="button" class="thumb" data-id="${w.yt}" aria-label="${esc(w.artist)} - ${esc(w.title)} 설명 보기">
+    return `<button type="button" class="thumb" data-id="${w.yt}" aria-label="${esc(w.artist)} - ${esc(w.title)} 영상 보기">
         <img src="${thumb(w.yt)}" alt="" ${lazy ? 'loading="lazy"' : ""} ${fb(w.yt)}>
         <span class="shade"></span>
         <span class="play">${playIcon}</span>
-        <span class="info"><span class="desc">${esc(w.desc)}</span>${w.role ? `<span class="role">${esc(w.role)}</span>` : ""}<span class="go">▶ 영상 보기</span></span>
+        <span class="info"><span class="desc">${esc(w.desc)}</span>${w.role ? `<span class="role">${esc(w.role)}</span>` : ""}</span>
       </button>`;
   }
 
@@ -42,19 +42,10 @@
     </div>`;
   }
 
-  // 1st click: darken 50% + show description / 2nd click (or "영상 보기"): open video
+  // click anywhere on the thumbnail -> detail popup
   document.addEventListener("click", (e) => {
     const t = e.target.closest(".thumb");
-    const cardEl = t && t.closest(".card");
-    document.querySelectorAll(".card.active").forEach((c) => { if (c !== cardEl) { c.classList.remove("active"); c.querySelector(".thumb").setAttribute("aria-expanded", "false"); } });
-    if (!t) return;
-    if (cardEl.classList.contains("active") || e.target.closest(".go")) {
-      cardEl.classList.remove("active");
-      location.hash = "w=" + t.dataset.id;
-    } else {
-      cardEl.classList.add("active");
-      t.setAttribute("aria-expanded", "true");
-    }
+    if (t) location.hash = "w=" + t.dataset.id;
   });
 
   function renderFilters() {
