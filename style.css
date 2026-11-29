@@ -1,6 +1,6 @@
 :root{
   --bg:#0a0a0a; --fg:#f2f0eb; --fg2:#a6a29c; --fg3:#8d8a85; --line:#2a2826; --card:#161514;
-  --serif:'Instrument Serif',serif; --sans:'Noto Sans KR',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  --serif:'Instrument Serif','Noto Serif KR',serif; --sans:'Noto Sans KR',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
   --pad:clamp(16px,4vw,56px);
 }
 *{box-sizing:border-box}
