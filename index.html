@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>isjnn — Music Video Director</title>
+<meta name="description" content="뮤직비디오 연출 · 촬영 · 편집 isjnn (이승준) 포트폴리오">
+<meta property="og:title" content="isjnn — a film by isjnn">
+<meta property="og:description" content="뮤직비디오 · 라이브 클립 · 콘텐츠 포트폴리오">
+<meta property="og:image" content="https://i.ytimg.com/vi/GOfQ7pqNFTo/maxresdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a href="#" class="logo">isjnn</a>
+  <nav><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <section id="works" class="wrap">
+    <div class="filters" id="filters" role="tablist" aria-label="카테고리"></div>
+    <div id="featured"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about" class="wrap about">
+    <h2>About</h2>
+    <div class="about-body">
+      <p>2020년 휴대폰 짐벌 하나로 시작해, 아티스트 미팅부터 기획·촬영·편집까지 혼자 끝까지 완주해 온 뮤직비디오 연출자. 한 인디밴드와는 데뷔곡부터 10장 넘는 앨범의 영상을 함께 만들었다. 지금은 naivy의 음악 레이블 colortones에서 영상PD로 뮤직비디오, 라이브 클립, 리릭비디오를 만든다.</p>
+      <dl class="facts">
+        <div><dt>NOW</dt><dd>naivy · colortones 영상PD</dd></div>
+        <div><dt>SINCE</dt><dd>2020 · 프리랜서 MV 감독</dd></div>
+        <div><dt>ROLE</dt><dd>기획 · 연출 · 촬영 · 편집</dd></div>
+        <div><dt>BASED</dt><dd>Seoul, Korea</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="wrap foot">
+  <a class="mail" href="mailto:sjlee9407@gmail.com">sjlee9407@gmail.com</a>
+  <div class="links"><a href="https://youtube.com/@isjnn" target="_blank" rel="noopener">YouTube ↗</a><span>© <span id="yr"></span> isjnn</span></div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-bar">
+      <button type="button" id="m-prev" aria-label="이전 작업">← Prev</button>
+      <button type="button" id="m-next" aria-label="다음 작업">Next →</button>
+      <button type="button" id="m-close" class="close" aria-label="닫기">Close ✕</button>
+    </div>
+    <div class="player" id="m-player"></div>
+    <div class="m-info">
+      <div class="m-head">
+        <span class="meta" id="m-meta"></span>
+        <h3 id="m-title"></h3>
+        <span class="artist" id="m-artist"></span>
+      </div>
+      <div class="m-body">
+        <p id="m-desc"></p>
+        <dl class="facts" id="m-facts"></dl>
+        <a id="m-yt" class="btn" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="works.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
