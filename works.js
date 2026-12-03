@@ -4,6 +4,7 @@
 // thumb: "파일명.jpg" → 유튜브 썸네일 대신 직접 올린 이미지 사용
 // noFeature: true → 최신이어도 맨 위 큰 자리에 올리지 않음
 window.WORKS = [
+  { yt: "lBNaqR6VJFc", title: "여우야 (女雨夜)", artist: "이제, Colortones", cat: "MV", date: "2026-12-03", role: "연출, 촬영, 편집", client: "colortones · Coloring", desc: "colortones 리메이크 프로젝트 'Coloring'으로 다시 부른 더클래식 '여우야'. 레트로한 무드의 라이브 형식 뮤직비디오." },
   { yt: "bdpSC-Z8Vpo", title: "블루아카이브 5주년 페스티벌 비하인드", artist: "새빛 (SAEBIT)", cat: "Contents", date: "2026-11-27", role: "촬영", client: "colortones / Open Air", noFeature: true, desc: "블루 아카이브 5주년 페스티벌 무대에 오른 새빛의 비하인드." },
   { yt: "f_Ql47YjdH8", title: "잔혹한 천사의 테제 (Cover)", artist: "새빛 (SAEBIT)", cat: "Live Clip", date: "2026-10-08", client: "colortones / Open Air", desc: "'아야나미 레이'의 시선으로 재해석한 새빛의 「잔혹한 천사의 테제」 커버 영상." },
   { yt: "kL-ooLfSFRE", title: "우리집에 놀러와요", artist: "이제", cat: "Live Clip", date: "2026-09-17", role: "연출, 촬영", client: "colortones / Tawny Birch", desc: "'초대' 어쿠스틱 버전 라이브. 이제가 직접 기타를 연주." },
