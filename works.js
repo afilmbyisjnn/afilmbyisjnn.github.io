@@ -16,6 +16,8 @@ window.WORKS = [
   { yt: "sS19ZVi_J6s", title: "Reverse (狂)", artist: "감다이 (KAMDAI), Colortones", cat: "MV", date: "2026-08-07", role: "연출", client: "colortones · Colorise", desc: "colortones 'Colorise' 프로젝트의 공식 뮤직비디오." },
   { yt: "QucgeRwuA5Q", title: "Apple Juice", artist: "CHOYY", cat: "MV", date: "2026-07-22", role: "연출", client: "colortones / Crocus", desc: "CHOYY 'Apple Juice' 공식 뮤직비디오." },
   { yt: "Szv0AlS6cDs", title: "배경과 집", artist: "이제, Colortones", cat: "MV", date: "2026-07-06", role: "연출", client: "colortones · Colorise", desc: "colortones 'Colorise' 프로젝트로 발매한 이제의 '배경과 집' 공식 뮤직비디오." },
+  { yt: "rp4Rmyhzp9Y", title: "Homebody EP.01 도대체 이게 먼토크?", artist: "Monday Off With Bluesy", cat: "Contents", date: "2026-10-26", desc: "Monday Off With Bluesy 토크 콘텐츠 첫 화. 결성 비하인드부터 뮤직비디오 촬영 비하인드까지." },
+  { yt: "U2cwKiUpKLg", title: "Bokeh (2026)", artist: "Monday Off With Bluesy", cat: "MV", date: "2026-04-01", role: "연출", desc: "2024년 'Bokeh'의 모든 장면에서 영감을 받아 다시 만든 2026 버전 뮤직비디오." },
   { yt: "90ELmKEeGGE", title: "웨딩 식전영상", artist: "정진아", cat: "Contents", date: "2026-04-17", role: "1인 작업 (기획, 촬영, 편집)", desc: "뮤직비디오 형식을 빌려 봄의 새로운 시작을 담은 지인의 결혼식 식전 영상." },
   { yt: "PaVoaEEAf7Q", title: "불나방", artist: "하다 (HADA)", cat: "Live Clip", date: "2026-02-11", role: "1인 작업 (기획, 촬영, 편집)", client: "Surf! Recordings", desc: "액션캠을 악기에 거치해 다양한 구도를 활용한 라이브 클립." },
   { yt: "4a7x03rou2E", title: "궤도", artist: "하다 (HADA)", cat: "Live Clip", date: "2026-02-03", role: "1인 작업 (기획, 촬영, 편집)", client: "Surf! Recordings", desc: "기존 수록곡을 원테이크로 담은 추가 라이브 영상." },
